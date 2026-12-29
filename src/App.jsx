@@ -189,7 +189,7 @@ export default function App() {
       <main className="main-top-padded">
         {/* Interactive 360° 3D Botanical Garden */}
         <section id="layered-garden" className="layered-garden-section" style={{ paddingTop: 0 }}>
-          <div className="garden-viewport-wrap" style={{ height: "calc(100vh - 72px)", borderTop: "none" }}>
+          <div className="garden-viewport-wrap" style={{ height: "calc(100dvh - 72px)", borderTop: "none" }}>
             <GardenCanvas3D
               theme={theme}
               selectedSpecies={selectedSpecies}
@@ -325,13 +325,6 @@ export default function App() {
           </div>
         </section>
       </main>
-
-      <footer className="site-footer">
-        <div className="container footer-inner">
-          <p className="footer-brand">✿ The Meadow 3D — Layered React &amp; Three.js Botanical Garden</p>
-          <p className="footer-note">Drag to look 360° &amp; up/down · WASD / Arrows to walk · Shift to sprint · Space/E rise · Q/C crouch · Click to plant zone mix.</p>
-        </div>
-      </footer>
     </>
   );
 }
