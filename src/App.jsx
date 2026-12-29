@@ -1,5 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  ChevronDown,
+  ChevronUp,
   Compass,
   Flower2,
   Moon,
@@ -239,6 +245,81 @@ export default function App() {
                 <span className="hud-info-chip compass-pill" title="Current 360° heading">
                   <Compass size={13} /> <strong>{viewState.angleDeg}°</strong> {getCardinalLabel(viewState.angleDeg)}
                 </span>
+              </div>
+            </div>
+
+            {/* Touch-friendly mobile movement buttons (shown on mobile/touch devices) */}
+            <div className="mobile-controls" aria-label="Mobile movement controls">
+              <div className="mobile-dpad">
+                <button
+                  type="button"
+                  className="pad-btn pad-up"
+                  aria-label="Move forward"
+                  onPointerDown={() => actionRef.current?.setMoveKey("forward", true)}
+                  onPointerUp={() => actionRef.current?.setMoveKey("forward", false)}
+                  onPointerLeave={() => actionRef.current?.setMoveKey("forward", false)}
+                  onPointerCancel={() => actionRef.current?.setMoveKey("forward", false)}
+                >
+                  <ArrowUp size={20} />
+                </button>
+                <button
+                  type="button"
+                  className="pad-btn pad-left"
+                  aria-label="Move left"
+                  onPointerDown={() => actionRef.current?.setMoveKey("left", true)}
+                  onPointerUp={() => actionRef.current?.setMoveKey("left", false)}
+                  onPointerLeave={() => actionRef.current?.setMoveKey("left", false)}
+                  onPointerCancel={() => actionRef.current?.setMoveKey("left", false)}
+                >
+                  <ArrowLeft size={20} />
+                </button>
+                <button
+                  type="button"
+                  className="pad-btn pad-right"
+                  aria-label="Move right"
+                  onPointerDown={() => actionRef.current?.setMoveKey("right", true)}
+                  onPointerUp={() => actionRef.current?.setMoveKey("right", false)}
+                  onPointerLeave={() => actionRef.current?.setMoveKey("right", false)}
+                  onPointerCancel={() => actionRef.current?.setMoveKey("right", false)}
+                >
+                  <ArrowRight size={20} />
+                </button>
+                <button
+                  type="button"
+                  className="pad-btn pad-down"
+                  aria-label="Move backward"
+                  onPointerDown={() => actionRef.current?.setMoveKey("backward", true)}
+                  onPointerUp={() => actionRef.current?.setMoveKey("backward", false)}
+                  onPointerLeave={() => actionRef.current?.setMoveKey("backward", false)}
+                  onPointerCancel={() => actionRef.current?.setMoveKey("backward", false)}
+                >
+                  <ArrowDown size={20} />
+                </button>
+              </div>
+
+              <div className="mobile-height-pad">
+                <button
+                  type="button"
+                  className="pad-btn"
+                  aria-label="Move higher"
+                  onPointerDown={() => actionRef.current?.setMoveKey("up", true)}
+                  onPointerUp={() => actionRef.current?.setMoveKey("up", false)}
+                  onPointerLeave={() => actionRef.current?.setMoveKey("up", false)}
+                  onPointerCancel={() => actionRef.current?.setMoveKey("up", false)}
+                >
+                  <ChevronUp size={20} />
+                </button>
+                <button
+                  type="button"
+                  className="pad-btn"
+                  aria-label="Crouch lower"
+                  onPointerDown={() => actionRef.current?.setMoveKey("down", true)}
+                  onPointerUp={() => actionRef.current?.setMoveKey("down", false)}
+                  onPointerLeave={() => actionRef.current?.setMoveKey("down", false)}
+                  onPointerCancel={() => actionRef.current?.setMoveKey("down", false)}
+                >
+                  <ChevronDown size={20} />
+                </button>
               </div>
             </div>
           </div>

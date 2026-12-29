@@ -1023,6 +1023,9 @@ export default function GardenCanvas3D({
         sendGust: () => {
           gustStrength = 1.5;
         },
+        setMoveKey: (name, active) => {
+          if (name in keys) keys[name] = Boolean(active);
+        },
         resetView: () => {
           targetCamPos.set(0, 2.55, 13.4);
           targetHeight = 2.55;
